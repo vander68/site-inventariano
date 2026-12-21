@@ -59,6 +59,7 @@ export default function Home() {
           <nav className="hidden items-center gap-8 md:flex">
             <a href="#servicos" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Serviços</a>
             <a href="#calculadoras" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Calculadoras</a>
+            <Link href="/observatorio" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Observatório</Link>
             <a href="#como-funciona" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Como Funciona</a>
             <a href="#equipe" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Equipe</a>
             <a href="#sobre" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Sobre</a>
@@ -291,6 +292,7 @@ export default function Home() {
               <li><a href="#servicos" className="transition hover:text-[#c9a84c]">Regularização de Imóveis</a></li>
               <li><a href="#servicos" className="transition hover:text-[#c9a84c]">Usucapião</a></li>
               <li><a href="#servicos" className="transition hover:text-[#c9a84c]">Testamento e Doação</a></li>
+              <li><Link href="/observatorio" className="transition hover:text-[#c9a84c]">Observatório</Link></li>
               <li><Link href="/blog.html" className="transition hover:text-[#c9a84c]">Blog</Link></li>
             </ul>
           </div>
