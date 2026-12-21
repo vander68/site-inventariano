@@ -45,6 +45,11 @@ app/
   calculadora-lance-leilao/
   calculadora-usucapiao/
   vender-imovel-herdado/
+  observatorio/             # Observatório de dados (ver abaixo)
+    page.tsx                #   rota /observatorio (SEO + JSON-LD) → <Observatorio/>
+    Observatorio.jsx        #   client component: painéis + gráficos SVG
+    observatorio.module.css #   estilo isolado (CSS Module)
+    data.ts                 #   séries oficiais tipadas (IBGE, CONFAZ)
 public/
   blog.html                # Página "Dúvidas & Blog" (ver abaixo)
   inventario.html          # Páginas estáticas servidas em /inventario.html
@@ -68,6 +73,25 @@ com busca/filtros, contendo:
 Cada item é um `<details><summary>`. **Para editar o blog**, altere
 `public/blog.html`, faça commit no `main` e publique (ver Deploy). O conteúdo é
 informativo e segue o Provimento 205/2021 da OAB (marketing jurídico técnico-informativo).
+
+## O Observatório (`/observatorio`)
+
+Rota Next.js (`app/observatorio/`) com painéis de dados sobre sucessões,
+heranças e partilha. Regras do projeto:
+
+- **Nenhum número vai ao ar sem fonte oficial verificável.** Toda série vem do
+  IBGE (Registro Civil, via API SIDRA) ou do CONFAZ (arrecadação de ITCMD), com a
+  fonte citada em cada gráfico. Valores em apuração ficam marcados (ex.: `*`).
+- Os dados ficam em `data.ts` (séries tipadas), separados do layout — para
+  atualizar um número, edite só esse arquivo.
+- Os gráficos são **SVG desenhados em JS** (sem biblioteca externa), no client
+  component `Observatorio.jsx`; o estilo fica em `observatorio.module.css`.
+- `page.tsx` cuida do SEO (metadata + JSON-LD `Dataset`).
+
+Painéis atuais: mortalidade/sucessões (óbitos, idade, UF), heranças/impostos/doações
+(ITCMD, doações de imóveis, testamentos, inventários) e partilha/meação (divórcios,
+regime de bens). Em evolução: mapa interativo, páginas temáticas por assunto e
+download de dados (CSV).
 
 ## Deploy (Hostinger) — LEIA ANTES DE PUBLICAR
 
