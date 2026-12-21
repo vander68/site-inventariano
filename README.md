@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# inventariano.com.br
 
-## Getting Started
+Site institucional do **Motta Alves Sociedade de Advogados** — especializado em
+**sucessões/inventário** e **regularização de imóveis** (usucapião, Reurb, adjudicação,
+retificação de área). Inclui calculadoras jurídicas e um blog com dúvidas e artigos.
 
-First, run the development server:
+Aplicação **Next.js** (App Router) hospedada na **Hostinger**.
+
+## Stack
+
+- **Next.js** (App Router) + **React** + **TypeScript**
+- **Tailwind CSS v4** (`@theme inline` em `app/globals.css`)
+- Fontes: **Playfair Display** (serifada) + **Lato** (sem serifa)
+- Captação de leads: **Resend** (`app/api/leads`), com fallback para WhatsApp
+
+## Rodar localmente
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build de produção (usa webpack, **não** turbopack):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # next build --webpack
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estrutura
 
-## Learn More
+```
+app/
+  page.tsx                 # Home (hero, serviços, calculadoras, equipe)
+  layout.tsx               # Fontes + metadata (SEO)
+  globals.css              # Tailwind v4 + tema (cores, fontes)
+  components/LeadForm.jsx  # Formulário de lead (POST /api/leads, fallback WhatsApp)
+  api/leads/route.js       # Handler de leads via Resend (501 se faltar RESEND_API_KEY)
+  calculadora-de-heranca/  # Calculadoras (cada uma em sua rota /page.jsx):
+  calculadora-de-itcmd/
+  calculadora-de-meacao/
+  calculadora-de-partilha/
+  custos-de-inventario/
+  prazo-inventario/
+  divisao-imovel-heranca/
+  calculadora-lance-leilao/
+  calculadora-usucapiao/
+  vender-imovel-herdado/
+public/
+  blog.html                # Página "Dúvidas & Blog" (ver abaixo)
+  inventario.html          # Páginas estáticas servidas em /inventario.html
+  regularizacao.html       #   e /regularizacao.html (fora do roteamento Next)
+  logo.png, *.jpg, *.svg   # Imagens
+```
 
-To learn more about Next.js, take a look at the following resources:
+> A home (`/`) é servida pelo Next (`app/page.tsx`). Já `blog.html`,
+> `inventario.html` e `regularizacao.html` são **arquivos estáticos** em `public/`,
+> servidos diretamente nessas URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## O Blog (`public/blog.html`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O blog **não é uma rota Next.js** — é um arquivo **HTML estático** em `public/`,
+servido em `https://inventariano.com.br/blog.html`. É uma página "Dúvidas & Blog"
+com busca/filtros, contendo:
 
-## Deploy on Vercel
+- **15 FAQs** (`data-type="faq"`) — "Dúvidas rápidas";
+- **10 artigos** (`data-type="artigo"`) — "Artigos do Blog".
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Cada item é um `<details><summary>`. **Para editar o blog**, altere
+`public/blog.html`, faça commit no `main` e publique (ver Deploy). O conteúdo é
+informativo e segue o Provimento 205/2021 da OAB (marketing jurídico técnico-informativo).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy (Hostinger) — LEIA ANTES DE PUBLICAR
+
+O site roda como **app Node/Next.js** na Hostinger, via **Passenger**, e é
+publicado pelo sistema de builds da Hostinger (**"hbuilds"**) a partir do branch
+**`main`** deste repositório.
+
+- O `.htaccess` de `public_html` aponta para o app:
+  `PassengerAppRoot …/domains/inventariano.com.br/hbuilds/current/nodejs`.
+- ⚠️ **`public_html/blog.html` NÃO é servido** — é um arquivo órfão. O que vai ao ar
+  vem da pasta `public/` **do app** (`hbuilds/current/nodejs/public/`). Edite sempre
+  pelo repositório, não por `public_html`.
+
+### Pegadinha do cache da CDN (importante)
+
+A CDN da Hostinger (`hcdn`) cacheia as páginas de forma agressiva (`s-maxage`
+longuíssimo). **Depois de todo deploy é obrigatório limpar o cache**, senão o site
+continua servindo a versão antiga — às vezes o `?cb=timestamp` **não** fura o cache
+(resposta vem com `x-hcdn-cache-status: DYNAMIC` e `last-modified` velho).
+
+Passos no hPanel (**Desempenho → CDN**):
+
+1. Após o deploy, clique em **Limpar cache** no domínio `inventariano.com.br`.
+2. Para **testar na hora** sem cache, ligue o **"Modo de desenvolvimento"** do
+   domínio — o site passa a ser servido direto da origem
+   (`x-hcdn-cache-status: BYPASS`). Desligue depois e limpe o cache de novo para a
+   CDN recachear a versão nova.
+
+Checagem rápida da versão no ar (PowerShell):
+
+```powershell
+(Invoke-WebRequest "https://inventariano.com.br/blog.html?v=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -Headers @{'Cache-Control'='no-cache'}).Headers['last-modified']
+```
+
+## Variáveis de ambiente
+
+Crie um `.env.local` (não versionado — veja `.gitignore`) com:
+
+- `RESEND_API_KEY` — chave da Resend para envio dos leads. Sem ela, `app/api/leads`
+  retorna **501** e o `LeadForm` cai no fallback do WhatsApp.
