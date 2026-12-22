@@ -20,13 +20,21 @@ export const idade: [string, number][] = [
   ["45-59", 211859], ["60-74", 433005], ["75+", 654128],
 ];
 
-// IBGE — óbitos por UF, 2025 (10 maiores).
-export const estados: [string, number][] = [
+// IBGE — óbitos por UF, 2025 (27 UFs, ordem decrescente). Soma = 1.498.176.
+export const estadosFull: [string, number][] = [
   ["São Paulo", 355911], ["Minas Gerais", 159782], ["Rio de Janeiro", 151938],
   ["Bahia", 101646], ["Rio Grande do Sul", 97980], ["Paraná", 87604],
   ["Pernambuco", 69031], ["Ceará", 60933], ["Santa Catarina", 51572],
-  ["Goiás", 46031],
+  ["Goiás", 46031], ["Pará", 39676], ["Maranhão", 31429],
+  ["Paraíba", 29923], ["Espírito Santo", 29105], ["Rio Grande do Norte", 22315],
+  ["Mato Grosso", 22238], ["Alagoas", 22143], ["Piauí", 21177],
+  ["Mato Grosso do Sul", 19912], ["Amazonas", 18778], ["Distrito Federal", 14975],
+  ["Sergipe", 13698], ["Rondônia", 10577], ["Tocantins", 9367],
+  ["Acre", 4099], ["Amapá", 3326], ["Roraima", 3010],
 ];
+
+// 10 maiores, para o resumo da página principal.
+export const estados: [string, number][] = estadosFull.slice(0, 10);
 
 // CONFAZ — Boletim de Arrecadação (ITCD, Brasil). Dados oficiais até 2022.
 export const itcmd: Serie = [
