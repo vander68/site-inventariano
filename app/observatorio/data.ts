@@ -36,6 +36,16 @@ export const estadosFull: [string, number][] = [
 // 10 maiores, para o resumo da página principal.
 export const estados: [string, number][] = estadosFull.slice(0, 10);
 
+// Escrituras de inventário extrajudicial no Brasil (CNB/CF). 2007 e 2025 são valores
+// exatos; 2020 e 2024 são arredondados pela própria fonte ("165 mil" / "247 mil"),
+// marcados com "≈". O eixo não é contínuo: são anos pontuais com dado publicado.
+export const inventarios: Array<[string, number, string?]> = [
+  ["2007", 38467],
+  ["2020", 165000, "≈"],
+  ["2024", 247000, "≈"],
+  ["2025", 261602],
+];
+
 // Mapa por estado: óbitos 2025 (IBGE 2654/343), população residente estimada 2026
 // (IBGE 6579/9324) e posição no cartograma (grid geofacet br_states_grid1).
 export type UF = { code: string; nome: string; row: number; col: number; obitos: number; pop: number };

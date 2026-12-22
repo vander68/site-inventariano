@@ -118,6 +118,9 @@ export default function Observatorio() {
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 2654/343, por UF), 2025. As 27 UFs somam 1.498.176.</div>
             </div>
           </div>
+          <div style={{ textAlign: "center", marginTop: "1.2rem" }}>
+            <a className={styles.cta} href="/observatorio/inventario-no-brasil">Ver análise de inventários no Brasil →</a>
+          </div>
         </section>
 
         {/* PAINEL 2 */}

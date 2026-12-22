@@ -98,6 +98,30 @@ export function barChart(svg, data, tip) {
   });
 }
 
+// Barras categóricas por ano (eixo não é escala de tempo contínua — serve para
+// comparar anos específicos). data: [rótulo, valor, marcaOpcional?]. A marca (ex.: "≈")
+// sinaliza valor arredondado/estimado. A última barra é destacada.
+export function barYears(svg, data, { unit = "" } = {}, tip) {
+  if (!svg) return;
+  svg.innerHTML = "";
+  const W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height;
+  const m = { t: 26, r: 8, b: 26, l: 8 };
+  const maxV = Math.max(...data.map((d) => d[1]));
+  const bw = (W - m.l - m.r) / data.length;
+  data.forEach((d, i) => {
+    const mark = d[2] || "";
+    const h = (H - m.t - m.b) * d[1] / maxV, x = m.l + i * bw + bw * 0.16, y = H - m.b - h;
+    const last = i === data.length - 1;
+    const r = el("rect", { x, y, width: bw * 0.68, height: h, fill: last ? "#C9A84C" : "#d8cba3", rx: 2, style: "cursor:pointer" });
+    r.addEventListener("mousemove", (e) => tip && tip.show(e, `<b>${d[0]}</b> · ${mark}${BRL(d[1])}${unit ? " " + unit : ""}`));
+    r.addEventListener("mouseleave", () => tip && tip.hide());
+    svg.appendChild(r);
+    const lbl = mark + (d[1] >= 1000 ? Math.round(d[1] / 1000) + "k" : d[1]);
+    svg.appendChild(txt(x + bw * 0.34, y - 6, lbl, { fs: 10, fw: 700, fill: last ? "#9a7b2e" : "#6B6560" }));
+    svg.appendChild(txt(x + bw * 0.34, H - 10, d[0], { fs: 10 }));
+  });
+}
+
 export function donut(svg, data, { center = "", sub = "" } = {}, tip) {
   if (!svg) return;
   svg.innerHTML = "";
