@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import styles from "../observatorio.module.css";
 import { obitos, idade, estadosFull } from "../data";
 import { BRL, fMi, makeTip, lineChart, barChart } from "../charts";
+import BrazilMap from "../BrazilMap";
 
 const NAC = obitos[obitos.length - 1][1]; // óbitos nacionais 2025
 const pct = (v) => (v / NAC * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -87,6 +88,15 @@ export default function ObitosNoBrasil() {
 
           <h2 className={styles.secTitle}>Óbitos por estado (2025)</h2>
           <div className={styles.card}>
+            <h3>Mapa interativo</h3>
+            <p className={styles.ask}>Escolha a métrica. Em número absoluto, por participação no país ou pela taxa por 100 mil habitantes.</p>
+            <BrazilMap />
+            <div className={styles.reading}><b>Leitura:</b> em número absoluto, os óbitos se concentram nos estados mais populosos (SP, MG, RJ). Já a <b>taxa por 100 mil habitantes</b> conta outra história: ela é mais alta onde a população é mais envelhecida, como no Rio de Janeiro e no Rio Grande do Sul.</div>
+            <div className={styles.fonte}>Fontes: <b>IBGE</b> — óbitos (SIDRA 2654/343, 2025) e população residente estimada (SIDRA 6579/9324, 2026). Layout do cartograma: geofacet (br_states_grid1).</div>
+          </div>
+
+          <div className={styles.card}>
+            <h3>Ranking completo</h3>
             <p className={styles.ask}>As 27 unidades da federação, em ordem decrescente. O percentual é a participação no total nacional.</p>
             <ul className={styles.statesWide}>
               {estadosFull.map(([nome, v], i) => (

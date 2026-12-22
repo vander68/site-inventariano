@@ -85,6 +85,16 @@
 .footer { background: var(--dark); color: rgba(255,255,255,.55); padding: 2.2rem 6%; margin-top: 2.2rem; font-size: .82rem; text-align: center; }
 .proto { display: inline-block; background: rgba(201,168,76,.16); color: var(--gold); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: .25rem .8rem; border-radius: 2px; margin-bottom: .8rem; }
 
+/* mapa / cartograma por estado */
+.mapToggle { display: inline-flex; border: 1px solid var(--cream2); border-radius: 4px; overflow: hidden; margin-bottom: 1rem; flex-wrap: wrap; }
+.mapBtn { background: var(--white); border: none; border-right: 1px solid var(--cream2); padding: .5rem .9rem; font-family: inherit; font-size: .8rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+.mapBtn:last-child { border-right: none; }
+.mapBtn.active { background: var(--gold); color: var(--dark); }
+.mapWrap { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+.legendBar { height: 12px; width: 180px; border-radius: 2px; background: linear-gradient(90deg, #F0E6CC, #D9B860, #8a6d24); }
+.legendRow { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); width: 180px; margin-top: .25rem; }
+.cellCode { font-weight: 700; font-size: 11px; pointer-events: none; }
+
 /* páginas temáticas */
 .breadcrumb { font-size: .78rem; color: var(--muted); margin: 1.4rem 0 .2rem; }
 .breadcrumb a { color: var(--goldDark); text-decoration: none; }

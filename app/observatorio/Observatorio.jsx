@@ -109,7 +109,8 @@ export default function Observatorio() {
                   <tr className={styles.tot}><td>Três estados reunidos</td><td>44,55%</td></tr>
                 </tbody>
               </table>
-              <p className={styles.noteMap}>Na versão final: mapa interativo do Brasil, com consulta por número absoluto, participação nacional e taxa por 100 mil habitantes.</p>
+              <a className={styles.cta} href="/observatorio/obitos-no-brasil">Mapa interativo por estado →</a>
+              <p className={styles.noteMap}>Consulta por número absoluto, participação nacional e taxa por 100 mil habitantes.</p>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 2654/343, por UF), 2025. As 27 UFs somam 1.498.176.</div>
             </div>
           </div>

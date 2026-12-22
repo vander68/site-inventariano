@@ -36,6 +36,39 @@ export const estadosFull: [string, number][] = [
 // 10 maiores, para o resumo da página principal.
 export const estados: [string, number][] = estadosFull.slice(0, 10);
 
+// Mapa por estado: óbitos 2025 (IBGE 2654/343), população residente estimada 2026
+// (IBGE 6579/9324) e posição no cartograma (grid geofacet br_states_grid1).
+export type UF = { code: string; nome: string; row: number; col: number; obitos: number; pop: number };
+export const ufMapa: UF[] = [
+  { code: "SP", nome: "São Paulo", row: 6, col: 3, obitos: 355911, pop: 46179008 },
+  { code: "MG", nome: "Minas Gerais", row: 5, col: 4, obitos: 159782, pop: 21460311 },
+  { code: "RJ", nome: "Rio de Janeiro", row: 6, col: 4, obitos: 151938, pop: 17225410 },
+  { code: "BA", nome: "Bahia", row: 4, col: 4, obitos: 101646, pop: 14889472 },
+  { code: "RS", nome: "Rio Grande do Sul", row: 8, col: 3, obitos: 97980, pop: 11233317 },
+  { code: "PR", nome: "Paraná", row: 7, col: 3, obitos: 87604, pop: 11952456 },
+  { code: "PE", nome: "Pernambuco", row: 4, col: 5, obitos: 69031, pop: 9583176 },
+  { code: "CE", nome: "Ceará", row: 2, col: 5, obitos: 60933, pop: 9302211 },
+  { code: "SC", nome: "Santa Catarina", row: 7, col: 4, obitos: 51572, pop: 8312759 },
+  { code: "GO", nome: "Goiás", row: 4, col: 3, obitos: 46031, pop: 7495033 },
+  { code: "PA", nome: "Pará", row: 2, col: 3, obitos: 39676, pop: 8756324 },
+  { code: "MA", nome: "Maranhão", row: 2, col: 4, obitos: 31429, pop: 7024557 },
+  { code: "PB", nome: "Paraíba", row: 3, col: 5, obitos: 29923, pop: 4182828 },
+  { code: "ES", nome: "Espírito Santo", row: 6, col: 5, obitos: 29105, pop: 4150692 },
+  { code: "RN", nome: "Rio Grande do Norte", row: 3, col: 6, obitos: 22315, pop: 3463737 },
+  { code: "MT", nome: "Mato Grosso", row: 4, col: 2, obitos: 22238, pop: 3950330 },
+  { code: "AL", nome: "Alagoas", row: 4, col: 6, obitos: 22143, pop: 3221128 },
+  { code: "PI", nome: "Piauí", row: 3, col: 4, obitos: 21177, pop: 3392617 },
+  { code: "MS", nome: "Mato Grosso do Sul", row: 5, col: 2, obitos: 19912, pop: 2946317 },
+  { code: "AM", nome: "Amazonas", row: 2, col: 2, obitos: 18778, pop: 4360926 },
+  { code: "DF", nome: "Distrito Federal", row: 5, col: 3, obitos: 14975, pop: 3009996 },
+  { code: "SE", nome: "Sergipe", row: 5, col: 5, obitos: 13698, pop: 2307255 },
+  { code: "RO", nome: "Rondônia", row: 3, col: 2, obitos: 10577, pop: 1757338 },
+  { code: "TO", nome: "Tocantins", row: 3, col: 3, obitos: 9367, pop: 1595994 },
+  { code: "AC", nome: "Acre", row: 3, col: 1, obitos: 4099, pop: 887794 },
+  { code: "AP", nome: "Amapá", row: 1, col: 3, obitos: 3326, pop: 809953 },
+  { code: "RR", nome: "Roraima", row: 1, col: 2, obitos: 3010, pop: 761012 },
+];
+
 // CONFAZ — Boletim de Arrecadação (ITCD, Brasil). Dados oficiais até 2022.
 export const itcmd: Serie = [
   [2015, 6547424983], [2016, 7428382948], [2017, 7297622976], [2018, 7410585666],
