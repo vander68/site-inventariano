@@ -126,6 +126,7 @@ export default function Observatorio() {
               <p className={styles.ask}>Arrecadação nacional do imposto sobre heranças e doações, 2015 a 2022.</p>
               <svg id="lineItcmd" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Arrecadação de ITCMD"></svg>
               <div className={styles.reading}><b>Leitura:</b> a arrecadação saltou 43,7% de 2020 para 2021 e bateu recorde em 2022 (R$ 13,13 bilhões), movimento ligado à antecipação de heranças antes das mudanças no imposto.</div>
+              <a className={styles.cta} href="/observatorio/arrecadacao-itcmd">Ver análise completa do ITCMD →</a>
               <div className={styles.fonte}>Fonte: <b>CONFAZ</b> — Boletim de Arrecadação dos Tributos Estaduais (ITCD, Brasil). Dados oficiais até 2022; 2023-2025 a divulgar.</div>
             </div>
 
@@ -134,6 +135,7 @@ export default function Observatorio() {
               <p className={styles.ask}>Escrituras de doação de imóveis por ano, 2020 a 2025.</p>
               <svg id="lineDoacoes" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Doações de imóveis por ano"></svg>
               <div className={styles.reading}><b>Leitura:</b> recorde atrás de recorde, chegando a 185.861 escrituras em 2025 (+59% em cinco anos). Muitas famílias antecipam a transmissão do patrimônio para organizar a sucessão.</div>
+              <a className={styles.cta} href="/observatorio/doacoes-de-imoveis">Ver análise de doações →</a>
               <div className={styles.fonte}>Fonte: <b>CNB/CF</b> (Colégio Notarial), via Central de Escrituras (CENSEC/CEP). Valor de 2022 em conferência.</div>
             </div>
           </div>
@@ -168,6 +170,7 @@ export default function Observatorio() {
               </div>
               <svg id="lineDivorcio" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Divórcios por ano"></svg>
               <div className={styles.reading}><b>Leitura:</b> mais que o dobro desde 2009. A via extrajudicial, feita em cartório desde 2007, ajudou a ampliar o acesso ao divórcio.</div>
+              <a className={styles.cta} href="/observatorio/divorcios-no-brasil">Ver análise de divórcios →</a>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA, tabela 1695, variável 393). Inclui judicial e extrajudicial.</div>
             </div>
 
