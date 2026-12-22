@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import styles from "./observatorio.module.css";
-import { obitos, idade, estados, itcmd, doacoes, divorcios, regime } from "./data";
+import { obitos, idade, estados, estadosFull, itcmd, doacoes, divorcios, regime } from "./data";
 import { BRL, fMi, fMil, fBi, vBi, pct1, makeTip, lineChart, barChart, donut } from "./charts";
+import CsvButton from "./CsvButton";
 
 export default function Observatorio() {
   const ref = useRef(null);
@@ -73,6 +74,7 @@ export default function Observatorio() {
             </div>
             <div className={styles.reading}><b>Leitura:</b> o pico de 2021 (1.781.370) reflete a pandemia. Fora dela, a tendência é de alta gradual, acompanhando o envelhecimento da população.</div>
             <a className={styles.cta} href="/observatorio/obitos-no-brasil">Ver análise completa de óbitos →</a>
+            <div><CsvButton header={["Ano", "Óbitos"]} rows={obitos} filename="obitos-brasil-2003-2025.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>IBGE — Estatísticas do Registro Civil</b> (SIDRA, tabela 2654, variável 343). Atualização anual. Consulta em 21/12/2026. <a href="https://apisidra.ibge.gov.br/values/t/2654/n1/all/v/343/p/all" target="_blank" rel="noopener noreferrer">Ver dados no IBGE</a></div>
           </div>
 
@@ -86,6 +88,7 @@ export default function Observatorio() {
                 <span className={styles.bigL}>falecimentos de pessoas com <b>60 anos ou mais</b> (72,6% do total)</span>
               </div>
               <div className={styles.reading}><b>Leitura:</b> em 2025, cerca de 72,6% dos óbitos com idade informada ocorreram entre pessoas de 60 anos ou mais. Isso reforça a importância de organizar documentos, conhecer o patrimônio familiar e entender as opções de planejamento sucessório.</div>
+              <div><CsvButton header={["Faixa etária", "Óbitos"]} rows={idade} filename="obitos-por-idade-2025.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 2654/343, classificação de idade), 2025.</div>
             </div>
 
@@ -111,6 +114,7 @@ export default function Observatorio() {
               </table>
               <a className={styles.cta} href="/observatorio/obitos-no-brasil">Mapa interativo por estado →</a>
               <p className={styles.noteMap}>Consulta por número absoluto, participação nacional e taxa por 100 mil habitantes.</p>
+              <div><CsvButton header={["Estado", "Óbitos"]} rows={estadosFull} filename="obitos-por-estado-2025.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 2654/343, por UF), 2025. As 27 UFs somam 1.498.176.</div>
             </div>
           </div>
@@ -128,6 +132,7 @@ export default function Observatorio() {
               <svg id="lineItcmd" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Arrecadação de ITCMD"></svg>
               <div className={styles.reading}><b>Leitura:</b> a arrecadação saltou 43,7% de 2020 para 2021 e bateu recorde em 2022 (R$ 13,13 bilhões), movimento ligado à antecipação de heranças antes das mudanças no imposto.</div>
               <a className={styles.cta} href="/observatorio/arrecadacao-itcmd">Ver análise completa do ITCMD →</a>
+              <div><CsvButton header={["Ano", "ITCMD (R$)"]} rows={itcmd} filename="itcmd-arrecadacao-2015-2022.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>CONFAZ</b> — Boletim de Arrecadação dos Tributos Estaduais (ITCD, Brasil). Dados oficiais até 2022; 2023-2025 a divulgar.</div>
             </div>
 
@@ -137,6 +142,7 @@ export default function Observatorio() {
               <svg id="lineDoacoes" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Doações de imóveis por ano"></svg>
               <div className={styles.reading}><b>Leitura:</b> recorde atrás de recorde, chegando a 185.861 escrituras em 2025 (+59% em cinco anos). Muitas famílias antecipam a transmissão do patrimônio para organizar a sucessão.</div>
               <a className={styles.cta} href="/observatorio/doacoes-de-imoveis">Ver análise de doações →</a>
+              <div><CsvButton header={["Ano", "Doações de imóveis"]} rows={doacoes} filename="doacoes-imoveis-2020-2025.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>CNB/CF</b> (Colégio Notarial), via Central de Escrituras (CENSEC/CEP). Valor de 2022 em conferência.</div>
             </div>
           </div>
@@ -172,6 +178,7 @@ export default function Observatorio() {
               <svg id="lineDivorcio" className={styles.chart} viewBox="0 0 360 240" role="img" aria-label="Divórcios por ano"></svg>
               <div className={styles.reading}><b>Leitura:</b> mais que o dobro desde 2009. A via extrajudicial, feita em cartório desde 2007, ajudou a ampliar o acesso ao divórcio.</div>
               <a className={styles.cta} href="/observatorio/divorcios-no-brasil">Ver análise de divórcios →</a>
+              <div><CsvButton header={["Ano", "Divórcios"]} rows={divorcios} filename="divorcios-brasil-2009-2025.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA, tabela 1695, variável 393). Inclui judicial e extrajudicial.</div>
             </div>
 
@@ -188,6 +195,7 @@ export default function Observatorio() {
               </div>
               <div className={styles.reading}><b>Leitura:</b> a comunhão parcial esteve presente em 90,4% dos divórcios de 2025. Nesse regime, em regra, os bens adquiridos onerosamente durante o casamento integram o patrimônio comum, observadas as exceções legais (arts. 1.658 a 1.660 do Código Civil). Conheça a diferença entre meação e herança.</div>
               <a className={styles.cta} href="/calculadora-de-meacao">Calculadora de meação →</a>
+              <div><CsvButton header={["Regime de bens", "Divórcios"]} rows={regime.map((r) => [r[0], r[1]])} filename="divorcios-regime-de-bens-2025.csv" /></div>
               <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 1695/393, regime de bens), 2025.</div>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import styles from "../observatorio.module.css";
 import { divorcios, regime } from "../data";
 import { BRL, fMil, pct1, makeTip, lineChart, donut } from "../charts";
+import CsvButton from "../CsvButton";
 
 export default function DivorciosNoBrasil() {
   const ref = useRef(null);
@@ -66,6 +67,7 @@ export default function DivorciosNoBrasil() {
             <p className={styles.ask}>Concedidos em 1ª instância ou por escritura. Passe o mouse para ver cada ano.</p>
             <svg id="dvChart" className={styles.chart} viewBox="0 0 720 300" role="img" aria-label="Divórcios por ano"></svg>
             <div className={styles.reading}><b>Leitura:</b> mais que o dobro desde 2009. A via extrajudicial, feita em cartório desde 2007, ampliou o acesso ao divórcio consensual.</div>
+            <div><CsvButton header={["Ano", "Divórcios"]} rows={divorcios} filename="divorcios-brasil-2009-2025.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA, tabela 1695, variável 393). Inclui judicial e extrajudicial.</div>
           </div>
 
@@ -80,6 +82,7 @@ export default function DivorciosNoBrasil() {
                 ))}
               </div>
             </div>
+            <div><CsvButton header={["Regime de bens", "Divórcios"]} rows={regime.map((r) => [r[0], r[1]])} filename="divorcios-regime-de-bens-2025.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>IBGE</b> (SIDRA 1695/393, regime de bens), 2025.</div>
           </div>
 

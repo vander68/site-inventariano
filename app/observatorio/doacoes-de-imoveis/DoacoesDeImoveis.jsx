@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import styles from "../observatorio.module.css";
 import { doacoes } from "../data";
 import { BRL, fMil, makeTip, lineChart } from "../charts";
+import CsvButton from "../CsvButton";
 
 export default function DoacoesDeImoveis() {
   const ref = useRef(null);
@@ -62,6 +63,7 @@ export default function DoacoesDeImoveis() {
             <p className={styles.ask}>Escrituras de doação registradas. Passe o mouse para ver cada ano.</p>
             <svg id="doChart" className={styles.chart} viewBox="0 0 720 300" role="img" aria-label="Doações de imóveis por ano"></svg>
             <div className={styles.reading}><b>Leitura:</b> recorde atrás de recorde. A doação em vida virou ferramenta comum de planejamento sucessório, para reduzir conflitos e organizar a transmissão do patrimônio.</div>
+            <div><CsvButton header={["Ano", "Doações de imóveis"]} rows={doacoes} filename="doacoes-imoveis-2020-2025.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>CNB/CF</b> (Colégio Notarial do Brasil), via Central de Escrituras e Procurações (CENSEC/CEP). Valor de 2022 em conferência.</div>
           </div>
 

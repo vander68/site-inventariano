@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 import styles from "../observatorio.module.css";
-import { obitos, idade, estadosFull } from "../data";
+import { obitos, idade, estadosFull, ufMapa } from "../data";
 import { BRL, fMi, makeTip, lineChart, barChart } from "../charts";
 import BrazilMap from "../BrazilMap";
+import CsvButton from "../CsvButton";
 
 const NAC = obitos[obitos.length - 1][1]; // óbitos nacionais 2025
 const pct = (v) => (v / NAC * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -71,6 +72,7 @@ export default function ObitosNoBrasil() {
             <p className={styles.ask}>Óbitos registrados por ano. Passe o mouse para ver cada valor.</p>
             <svg id="obObitos" className={styles.chart} viewBox="0 0 720 300" role="img" aria-label="Evolução dos óbitos no Brasil"></svg>
             <div className={styles.reading}><b>Leitura:</b> o pico de 2021 (1.781.370) reflete a pandemia de covid-19. Fora desse período, a curva sobe de forma gradual, acompanhando o envelhecimento da população — e, com ela, o número de inventários.</div>
+            <div><CsvButton header={["Ano", "Óbitos"]} rows={obitos} filename="obitos-brasil-2003-2025.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>IBGE — Estatísticas do Registro Civil</b> (SIDRA, tabela 2654, variável 343). <a href="https://apisidra.ibge.gov.br/values/t/2654/n1/all/v/343/p/all" target="_blank" rel="noopener noreferrer">Ver dados</a></div>
           </div>
 
@@ -92,6 +94,13 @@ export default function ObitosNoBrasil() {
             <p className={styles.ask}>Escolha a métrica. Em número absoluto, por participação no país ou pela taxa por 100 mil habitantes.</p>
             <BrazilMap />
             <div className={styles.reading}><b>Leitura:</b> em número absoluto, os óbitos se concentram nos estados mais populosos (SP, MG, RJ). Já a <b>taxa por 100 mil habitantes</b> conta outra história: ela é mais alta onde a população é mais envelhecida, como no Rio de Janeiro e no Rio Grande do Sul.</div>
+            <div>
+              <CsvButton
+                header={["UF", "Estado", "Óbitos 2025", "População 2026", "Óbitos por 100 mil hab."]}
+                rows={ufMapa.map((u) => [u.code, u.nome, u.obitos, u.pop, (u.obitos / u.pop * 1e5).toFixed(1).replace(".", ",")])}
+                filename="obitos-por-estado-e-taxa-2025.csv"
+              />
+            </div>
             <div className={styles.fonte}>Fontes: <b>IBGE</b> — óbitos (SIDRA 2654/343, 2025) e população residente estimada (SIDRA 6579/9324, 2026). Layout do cartograma: geofacet (br_states_grid1).</div>
           </div>
 

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import styles from "../observatorio.module.css";
 import { itcmd } from "../data";
 import { vBi, fBi, makeTip, lineChart } from "../charts";
+import CsvButton from "../CsvButton";
 
 export default function ArrecadacaoItcmd() {
   const ref = useRef(null);
@@ -62,6 +63,7 @@ export default function ArrecadacaoItcmd() {
             <p className={styles.ask}>Valores em reais. Passe o mouse para ver cada ano.</p>
             <svg id="itChart" className={styles.chart} viewBox="0 0 720 300" role="img" aria-label="Arrecadação de ITCMD"></svg>
             <div className={styles.reading}><b>Leitura:</b> a arrecadação saltou 43,7% de 2020 para 2021 e bateu recorde em 2022. O movimento é atribuído à antecipação de heranças e doações antes de mudanças na tributação.</div>
+            <div><CsvButton header={["Ano", "ITCMD (R$)"]} rows={itcmd} filename="itcmd-arrecadacao-2015-2022.csv" /></div>
             <div className={styles.fonte}>Fonte: <b>CONFAZ</b> — Boletim de Arrecadação dos Tributos Estaduais (ITCD, Brasil). Dados oficiais até 2022; anos seguintes a divulgar.</div>
           </div>
 
