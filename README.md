@@ -35,10 +35,10 @@ app/
   globals.css              # Tailwind v4 + tema (cores, fontes)
   components/LeadForm.jsx  # Formulário de lead (POST /api/leads, fallback WhatsApp)
   api/leads/route.js       # Handler de leads via Resend (501 se faltar RESEND_API_KEY)
-  calculadora-de-heranca/  # Calculadoras (cada uma em sua rota /page.jsx):
-  calculadora-de-itcmd/
-  calculadora-de-meacao/
-  calculadora-de-partilha/
+  calculadora-de-heranca/  # 10 páginas-ferramenta. Cada pasta tem:
+  calculadora-de-itcmd/    #   page.jsx    → calculadora ("use client")
+  calculadora-de-meacao/   #   layout.tsx  → SEO da rota (title, description,
+  calculadora-de-partilha/ #                 canonical próprio, OpenGraph)
   custos-de-inventario/
   prazo-inventario/
   divisao-imovel-heranca/
@@ -49,7 +49,15 @@ app/
     page.tsx                #   rota /observatorio (SEO + JSON-LD) → <Observatorio/>
     Observatorio.jsx        #   client component: painéis + gráficos SVG
     observatorio.module.css #   estilo isolado (CSS Module)
-    data.ts                 #   séries oficiais tipadas (IBGE, CONFAZ)
+    data.ts                 #   séries oficiais tipadas (IBGE, CONFAZ, CNB/CF)
+    charts.js               #   engine de gráficos SVG (linha, barras, donut, cartograma helpers)
+    csv.js + CsvButton.jsx  #   download dos dados em CSV (client, sem dependência)
+    BrazilMap.jsx           #   cartograma interativo por estado (grid geofacet)
+    obitos-no-brasil/       #   páginas temáticas (cada uma: page.tsx SEO+JSON-LD
+    arrecadacao-itcmd/      #   + Componente.jsx client). Ver abaixo.
+    doacoes-de-imoveis/
+    divorcios-no-brasil/
+    inventario-no-brasil/
 public/
   blog.html                # Página "Dúvidas & Blog" (ver abaixo)
   inventario.html          # Páginas estáticas servidas em /inventario.html
@@ -80,18 +88,53 @@ Rota Next.js (`app/observatorio/`) com painéis de dados sobre sucessões,
 heranças e partilha. Regras do projeto:
 
 - **Nenhum número vai ao ar sem fonte oficial verificável.** Toda série vem do
-  IBGE (Registro Civil, via API SIDRA) ou do CONFAZ (arrecadação de ITCMD), com a
-  fonte citada em cada gráfico. Valores em apuração ficam marcados (ex.: `*`).
+  IBGE (Registro Civil e população, via API SIDRA), do CONFAZ (arrecadação de ITCMD)
+  ou do CNB/CF (testamentos e escrituras de inventário), com a fonte citada em cada
+  gráfico. Valores em apuração ou arredondados ficam marcados (ex.: `*`, `≈`).
 - Os dados ficam em `data.ts` (séries tipadas), separados do layout — para
   atualizar um número, edite só esse arquivo.
-- Os gráficos são **SVG desenhados em JS** (sem biblioteca externa), no client
-  component `Observatorio.jsx`; o estilo fica em `observatorio.module.css`.
-- `page.tsx` cuida do SEO (metadata + JSON-LD `Dataset`).
+- Os gráficos são **SVG desenhados em JS** (sem biblioteca externa) no módulo
+  compartilhado `charts.js` (`lineChart`, `barChart`, `barYears`, `donut`); o estilo
+  fica em `observatorio.module.css`.
+- `page.tsx` cuida do SEO (metadata + JSON-LD `Dataset` na raiz; `Article` + `FAQPage`
+  nas páginas temáticas).
 
-Painéis atuais: mortalidade/sucessões (óbitos, idade, UF), heranças/impostos/doações
-(ITCMD, doações de imóveis, testamentos, inventários) e partilha/meação (divórcios,
-regime de bens). Em evolução: mapa interativo, páginas temáticas por assunto e
-download de dados (CSV).
+**Página principal** (`/observatorio`): três painéis — mortalidade/sucessões (óbitos,
+idade, UF), heranças/impostos/doações (ITCMD, doações, testamentos, inventários) e
+partilha/meação (divórcios, regime de bens).
+
+**Mapa interativo** (`BrazilMap.jsx`): cartograma dos 27 estados usando o grid oficial
+`geofacet` (`br_states_grid1`), com três métricas alternáveis (óbitos absolutos, % do
+país e taxa por 100 mil habitantes, esta usando a população estimada do IBGE). Fica na
+página temática de óbitos.
+
+**Páginas temáticas** (cada uma com gráfico, contexto jurídico, FAQ, CTA, CSV e JSON-LD):
+
+- `obitos-no-brasil/` — óbitos, faixa etária, mapa por estado
+- `arrecadacao-itcmd/` — arrecadação de ITCMD (CONFAZ)
+- `doacoes-de-imoveis/` — doações de imóveis (CNB/CF)
+- `divorcios-no-brasil/` — divórcios e regime de bens (IBGE)
+- `inventario-no-brasil/` — escrituras de inventário extrajudicial e testamentos (CNB/CF)
+
+**Download de dados (CSV)**: cada gráfico tem um botão "Baixar dados (CSV)"
+(`CsvButton.jsx` + `csv.js`) que gera o arquivo no cliente, com BOM UTF-8 e delimitador
+`;` (abre direto no Excel em pt-BR, com acentos).
+
+## SEO por página
+
+O `layout.tsx` raiz define o padrão (`metadataBase`, `title.template = "%s | Inventariano"`,
+robots `index/follow`). **Cada rota que precisa de SEO próprio declara seu `metadata`**:
+
+- As 10 páginas-ferramenta são client components (`"use client"`) e, por isso, **não
+  podem** exportar `metadata` no próprio `page.jsx`. Cada pasta tem um `layout.tsx`
+  (server) que exporta `title`, `description`, **`canonical` para a própria URL** e
+  OpenGraph. Sem isso elas herdariam o canonical da home (sinalizando conteúdo
+  duplicado ao Google).
+- As páginas do Observatório usam o par `page.tsx` (server, com `metadata` + JSON-LD) +
+  `Componente.jsx` (client) — o mesmo efeito, com dados estruturados.
+
+Ao criar uma nova rota, siga um dos dois padrões acima para que ela tenha título,
+descrição e canonical próprios.
 
 ## Deploy (Hostinger) — LEIA ANTES DE PUBLICAR
 
