@@ -54,7 +54,7 @@ export default function Home() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#c9a84c]/20 bg-[#0e0e0e]/95 backdrop-blur">
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between px-5 lg:px-10">
           <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Inventariano – Direito de Sucessões e Regularização de Imóveis" className="h-12 w-auto" />
+            <img src="/logoT.png" alt="Inventariano – Direito de Sucessões e Regularização de Imóveis" className="h-14 w-auto" />
           </Link>
           <nav className="hidden items-center gap-8 md:flex">
             <a href="#servicos" className="text-sm uppercase tracking-[0.08em] text-white/75 transition hover:text-[#c9a84c]">Serviços</a>
@@ -107,7 +107,7 @@ export default function Home() {
           <div className="relative z-[2] w-4/5 max-w-[420px]">
             <div className="rounded border border-[#c9a84c]/20 bg-white/[.04] p-10 backdrop-blur">
               <div className="mb-6 flex justify-center border-b border-[#c9a84c]/20 pb-5">
-                <img src="/logo.png" alt="Inventariano" className="h-20 w-auto" />
+                <img src="/logoT.png" alt="Inventariano" className="h-20 w-auto" />
               </div>
               <div className="mb-6 border-b border-[#c9a84c]/20 pb-4 font-serif text-xl text-[#c9a84c]">Nossa Especialidade</div>
               {especialidade.map(([icon, title, desc], i) => (
@@ -270,7 +270,7 @@ export default function Home() {
       <footer className="border-t border-[#c9a84c]/15 bg-[#0e0e0e] px-6 py-12 sm:px-[8%]">
         <div className="mx-auto grid max-w-7xl gap-12 border-b border-white/[.06] pb-8 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <img src="/logo.png" alt="Inventariano" className="mb-2 h-[70px] w-auto" />
+            <img src="/logoT.png" alt="Inventariano" className="mb-2 h-[70px] w-auto" />
             <span className="block text-[0.8rem] font-light uppercase tracking-[0.08em] text-white/45">
               Motta Alves Sociedade de Advogados
             </span>
@@ -304,13 +304,13 @@ export default function Home() {
                 <span className="block font-bold text-white/75">Dr. Vanderlei Alves</span>
                 <span className="text-[0.78rem] text-white/35">OAB/SP 270182</span>
                 <a href={`https://wa.me/${WA_VANDERLEI}`} target="_blank" rel="noreferrer" className="mt-1 block transition hover:text-[#c9a84c]">(11) 99323-3066</a>
-                <a href="mailto:contato@inventariano.com.br" className="block transition hover:text-[#c9a84c]">contato@inventariano.com.br</a>
+                <a href="mailto:dr.vanderlei.alves@inventariano.com.br" className="block transition hover:text-[#c9a84c]">dr.vanderlei.alves@inventariano.com.br</a>
               </li>
               <li>
                 <span className="block font-bold text-white/75">Dra. Maria Antonia Motta</span>
                 <span className="text-[0.78rem] text-white/35">OAB/SP 146857</span>
                 <a href={`https://wa.me/${WA_MARIA}`} target="_blank" rel="noreferrer" className="mt-1 block transition hover:text-[#c9a84c]">(11) 99181-8762</a>
-                <a href="mailto:contato@inventariano.com.br" className="block transition hover:text-[#c9a84c]">contato@inventariano.com.br</a>
+                <a href="mailto:dra.maria.antonia@inventariano.com.br" className="block transition hover:text-[#c9a84c]">dra.maria.antonia@inventariano.com.br</a>
               </li>
             </ul>
           </div>
